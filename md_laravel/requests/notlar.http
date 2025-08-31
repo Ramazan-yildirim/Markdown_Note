@@ -1,0 +1,62 @@
+### Notlar REST Client istekleri
+# VSCode REST Client eklentisi ile çalışır
+# Base URL'i gerekirse değiştirin
+@base = http://127.0.0.1:8000
+@json = application/json
+@user_id = 1
+
+### Listele
+GET {{base}}/api/notlar
+Accept: application/json
+X-User-Id: {{user_id}}
+
+### Listele (belirli kullanıcı)
+GET {{base}}/api/notlar?user_id={{user_id}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+### Oluştur
+POST {{base}}/api/notlar
+Content-Type: {{json}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+{
+  "user_id": 1,
+  "title": "İlk Not",
+  "markdown_content": "# Başlık\nİçerik..."
+}
+
+### Birini getir
+@id = 1
+GET {{base}}/api/notlar/{{id}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+### Güncelle (PUT - tam)
+PUT {{base}}/api/notlar/{{id}}
+Content-Type: {{json}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+{
+  "user_id": 1,
+  "title": "Güncellenmiş Başlık",
+  "markdown_content": "# Yeni İçerik"
+}
+
+### Güncelle (PATCH - kısmi)
+PATCH {{base}}/api/notlar/{{id}}
+Content-Type: {{json}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+{
+  "title": "Sadece başlık güncellendi"
+}
+
+### Sil
+DELETE {{base}}/api/notlar/{{id}}
+Accept: application/json
+X-User-Id: {{user_id}}
+

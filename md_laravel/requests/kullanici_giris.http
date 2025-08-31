@@ -1,0 +1,46 @@
+### KullaniciGiris REST Client istekleri
+# VSCode REST Client eklentisi ile çalışır
+# Base URL'i gerekirse değiştirin
+@base = http://127.0.0.1:8000
+@json = application/json
+
+### Listele
+GET {{base}}/api/kullanici-giris
+Accept: application/json
+
+### Oluştur
+POST {{base}}/api/kullanici-giris
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "user_name": "ali",
+  "password": "secret123"
+}
+
+### Birini getir
+@id = 1
+GET {{base}}/api/kullanici-giris/{{id}}
+Accept: application/json
+
+### Güncelle (kısmi)
+PATCH {{base}}/api/kullanici-giris/{{id}}
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "user_name": "veli"
+}
+
+### Parola güncelle
+PATCH {{base}}/api/kullanici-giris/{{id}}
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "password": "newpass456"
+}
+
+### Sil
+DELETE {{base}}/api/kullanici-giris/{{id}}
+Accept: application/json

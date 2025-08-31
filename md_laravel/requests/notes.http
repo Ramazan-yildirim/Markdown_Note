@@ -1,0 +1,52 @@
+### Notes REST Client requests
+@base = http://127.0.0.1:8000
+@json = application/json
+@user_id = 1
+@id = 1
+
+### List
+GET {{base}}/api/notes
+Accept: application/json
+X-User-Id: {{user_id}}
+
+### Create
+POST {{base}}/api/notes
+Content-Type: {{json}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+{
+  "title": "First Note",
+  "markdown_content": "# Title\nContent..."
+}
+
+### Show one
+GET {{base}}/api/notes/{{id}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+### Update (PUT)
+PUT {{base}}/api/notes/{{id}}
+Content-Type: {{json}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+{
+  "title": "Updated title",
+  "markdown_content": "# Updated content"
+}
+
+### Update (PATCH)
+PATCH {{base}}/api/notes/{{id}}
+Content-Type: {{json}}
+Accept: application/json
+X-User-Id: {{user_id}}
+
+{
+  "title": "Only title updated"
+}
+
+### Delete
+DELETE {{base}}/api/notes/{{id}}
+Accept: application/json
+X-User-Id: {{user_id}}
